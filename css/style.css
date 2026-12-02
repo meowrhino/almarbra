@@ -611,14 +611,6 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   100% { clip-path: inset(0 0 0 100%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .threads path,
-  .fondo path { animation: none; stroke-dashoffset: 0; }
-  .js .pin,
-  .pixeles path { animation: none !important; }
-  .js img { transition: none !important; }
-}
-
 /* ── página de proyecto ──────────────────────────────────────────────
 
    Una sola columna —800 px como mucho— centrada y con aire por los

@@ -15,7 +15,6 @@
   const map = document.getElementById('mapa');
   const world = map.querySelector('.world');
   const pins = [...world.querySelectorAll('.pin')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // bajo el blanco de la transición (js/transicion.js), sin entrada: ya está entero al destaparse
   if (root.classList.contains('tapada')) map.classList.add('listo');
 
@@ -203,7 +202,6 @@
     (function frame() {
       if (run !== haloRun) return;
       odd = !odd;
-      if (still) { while (tick()); return; }
       if (!odd || tick()) requestAnimationFrame(frame);
     })();
   }
@@ -279,7 +277,6 @@
   /* Descose un hilo y lo vuelve a coser por otro camino, entre los
      mismos extremos, y lo dibuja de nuevo. */
   function redraw(el) {
-    if (still) return;
     el.pts = hilos.wander(...el.ends);
     shape(el);
     el.style.animation = 'none';
@@ -367,14 +364,13 @@
   }
 
   /* Con los botones, de un escalón a otro en ZOOM_MS, frenando al
-     final; con prefers-reduced-motion, de golpe. */
+     final. */
   const ZOOM_MS = 400;
   let flight = 0;
   let aim = START;   // a dónde va: con varios clics seguidos, cada uno sigue desde ahí
   function glide(to) {
     cancelAnimationFrame(flight);
     aim = to;
-    if (still) { setZoom(to); return; }
     const from = zoom;
     const t0 = performance.now();
     const step = (t) => {

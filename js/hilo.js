@@ -21,8 +21,6 @@
 (() => {
   const root = document.documentElement;
   if (!document.querySelector('.project article')) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   const OPEN = 1400;  // px de hilo por segundo, la primera pantalla
   const CALM = 220;   // px de hilo por segundo, sin scroll
   const SLOW = 70;    // px de hilo por segundo, en el último trozo
@@ -140,7 +138,6 @@
      fotograma. */
   function weave(h, fast, end, quick, dt) {
     const before = (y, to) => (h.dir > 0 ? y < to : y > to);
-    if (still) { while (before(h.y, end)) grow(h); return; }
     if (!before(h.y, end)) { h.budget = 0; return; }
     h.budget += (before(h.y, fast) ? quick : SLOW) * dt;
     for (; h.budget >= STEP && before(h.y, end); h.budget -= STEP) grow(h);

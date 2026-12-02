@@ -12,8 +12,6 @@
   const about = document.getElementById('about') || document.getElementById('contacto');
   if (!about) return;
   const VISTA = about.id;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   /* Los colores de los proyectos (del build): los claros, o los neón en
      el modo oscuro. Se miran en cada hilo nuevo, por si cambia el modo. */
   const palette = () => JSON.parse(about.dataset[document.documentElement.dataset.theme === 'dark' ? 'neones' : 'colores'] || '[]');
@@ -100,7 +98,6 @@
      ha ido la cola. */
   const ease = (x) => x * x * (3 - 2 * x);
   function dash(age) {
-    if (still) return 0;
     if (age < GROW) return 1 - ease(age / GROW);
     if (age < GROW + HOLD) return 0;
     return -ease(Math.min(1, (age - GROW - HOLD) / GROW));
