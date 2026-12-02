@@ -128,12 +128,12 @@ const tema = (dark) => {
   document.querySelector('.tema')?.setAttribute('aria-pressed', String(dark));
 };
 let oscuro = html.dataset.theme === 'dark';   // el de data/site.json («theme»), que pone el build
-try { oscuro = (localStorage.getItem('tema') || html.dataset.theme) === 'dark'; } catch {}   // lo que eligió la visita, si eligió
+try { oscuro = (localStorage.getItem('almarbra:tema') || html.dataset.theme) === 'dark'; } catch {}   // lo que eligió la visita, si eligió
 tema(oscuro); addEventListener('DOMContentLoaded', () => tema(oscuro));   // el botón aún no está: se marca al llegar
 addEventListener('click', (e) => {
   if (!e.target.closest('.tema')) return;
   const dark = html.dataset.theme !== 'dark';
-  try { localStorage.setItem('tema', dark ? 'dark' : 'light'); } catch {}
+  try { localStorage.setItem('almarbra:tema', dark ? 'dark' : 'light'); } catch {}
   /* con un fundido (una View Transition de la misma página, .fundiendo en css/style.css) */
   if (!document.startViewTransition) { tema(dark); return; }
   html.classList.add('fundiendo');
